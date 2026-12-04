@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StaffRequest;
+use App\Models\AnalylicalAccount;
 use App\Models\Contract;
 use App\Models\File;
 use App\Models\SpatieModelHasRole;
@@ -137,8 +138,14 @@ class StaffController extends Controller
                 $staff['subject_id'] = $validated['subject'] ?? null;
             }
 
-            // dd($staff);
             $newStaff = Staff::create($staff);
+
+            AnalylicalAccount::create([
+                'balance' => 0.00,
+                'owner_id' => $newStaff->id,
+                'account_code' => '2100',
+                'owner_type' => Staff::class,
+            ]);
 
             //انشاء حساب
             $acc = $validated['create_account'] ?? null;

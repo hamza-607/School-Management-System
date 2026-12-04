@@ -210,7 +210,7 @@
           <div class="ms-2 d-sm-flex flex-column">
             @if (Auth::check())
               <span class="fw-semibold" style="line-height:1;">{{ Auth::user()->name }}</span>
-              <small class="text-muted">{{ Auth::user()->staff->staff_type }}</small>
+              <small class="text-muted">{{ Auth::user()->staff->staff_type === 'teacher' ? 'أستاذ' : (Auth::user()->staff->staff_type === 'admin' ? 'إداري' : 'مدير') }}</small>
             @else
               <span class="fw-semibold" style="line-height:1;">-</span>
               <small class="text-muted">-</small>

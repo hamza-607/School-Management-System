@@ -51,4 +51,9 @@ class Student extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    public function analyticalAccounts()
+    {
+        return $this->morphMany(AnalylicalAccount::class, 'owner');
+    }
 }
