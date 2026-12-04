@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SessionRequest;
 use App\Models\AcademicYear;
+use App\Models\AnalylicalAccount;
 use App\Models\Appointment;
 use App\Models\Contract;
 use App\Models\File;
@@ -236,6 +237,14 @@ class SectionSubjectTeacherController extends Controller
 
 
                 $newStaff = Staff::create($staff);
+
+                AnalylicalAccount::create([
+                    'balance' => 0.00,
+                    'owner_id' => $newStaff->id,
+                    'account_code' => '2100',
+                    'owner_type' => Staff::class,
+                ]);
+
                 $staffID = $newStaff->id;
 
                 //انشاء حساب

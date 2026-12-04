@@ -55,7 +55,8 @@ class User extends Authenticatable
         return $this->morphOne(SpatieModelHasRole::class, 'model');
     }
 
-    public function up_files(){
+    public function up_files()
+    {
         return $this->morphMany(File::class, 'owner');
     }
 
@@ -72,5 +73,10 @@ class User extends Authenticatable
     public function student_enrollments_updated_by()
     {
         return $this->hasMany(StudentEnrollment::class, 'updated_by');
+    }
+
+    public function entries()
+    {
+        return $this->hasMany(Entry::class);
     }
 }

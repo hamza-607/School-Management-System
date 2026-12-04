@@ -119,8 +119,8 @@
     <li class="menu-item {{ request()->routeIs('sectionScores.*') ? 'active' : '' }}">
       <a href="{{ route('sectionScores.index') }}" style="height: 40px;"
         class="menu-link {{ request()->routeIs('sectionScores.*') ? 'menu-active-text-white' : '' }}">
-<i class="fas fa-clipboard-list me-2"></i>
-     <div class="m-1">رصد العلامات</div>
+        <i class="fas fa-clipboard-list me-2"></i>
+        <div class="m-1">رصد العلامات</div>
       </a>
     </li>
 
@@ -226,6 +226,144 @@
           <a href="{{ route('subjects.index') }}" class="menu-link">قائمة المواد</a>
         </li>
       </ul>
+    </li>
+
+    <li class="menu-header small text-uppercase">
+      <span class="menu-header-text">الإدارة المالية</span>
+    </li>
+
+    <li class="menu-item {{ 
+      request()->routeIs('suppliers.*')
+  || request()->routeIs('banks.*')
+  || request()->routeIs('boxes.*')
+  || request()->routeIs('AccountsIndex')
+  || request()->routeIs('analyticalAccountsIndex') ? 'active open' : '' }} ">
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="fas fa-sitemap"></i>
+        <div class="m-1">الدليل والحسابات</div>
+      </a>
+
+      <ul class="menu-sub">
+        <li class="menu-item {{ request()->routeIs('AccountsIndex') ? 'active' : '' }}">
+          <a href="{{ route('AccountsIndex') }}" class="menu-link">شجرة الحسابات</a>
+        </li>
+        <li class="menu-item {{ request()->routeIs('analyticalAccountsIndex') ? 'active' : '' }}">
+          <a href="{{ route('analyticalAccountsIndex', ['from' => 'students']) }}" class="menu-link">الحسابات
+            التحليلية</a>
+        </li>
+        <li class="menu-item {{ request()->routeIs('banks.*') || request()->routeIs('boxes.*') ? 'active' : '' }}">
+          <a href="{{ route('banks.index') }}" class="menu-link">الصناديق والبنوك</a>
+        </li>
+        <li class="menu-item {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
+          <a href="{{ route('suppliers.index') }}" class="menu-link">الموردين</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-item {{  request()->routeIs('entries.*') ? 'active open' : '' }} ">
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="fas fa-exchange-alt"></i>
+        <div class="m-1">العمليات والقيود</div>
+      </a>
+
+      <ul class="menu-sub">
+        <li class="menu-item {{ request()->routeIs('entries.*') ? 'active' : '' }}">
+          <a href="{{ route('entries.index') }}" class="menu-link">القيود اليومية</a>
+        </li>
+        <li class="menu-item {{ false ? 'active' : '' }}">
+          <a href="#" class="menu-link">سندات القبض والصرف</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-item {{ false ? 'active' : '' }}">
+      <a href="#" style="height: 40px;" class="menu-link {{ false ? 'menu-active-text-white' : '' }}">
+        <i class="fas fa-coins"></i>
+        <div class="m-1">مالية الطلاب والموظفين</div>
+      </a>
+    </li>
+
+    <li class="menu-item {{ false ? 'active' : '' }}">
+      <a href="#" style="height: 40px;" class="menu-link {{ false ? 'menu-active-text-white' : '' }}">
+        <i class="fas fa-file-invoice"></i>
+        <div class="m-1">التقارير والسنوات المالية</div>
+      </a>
+    </li>
+
+    {{--
+    <li class="menu-item {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
+      <a href="{{ route('suppliers.index') }}" style="height: 40px;"
+        class="menu-link {{ request()->routeIs('suppliers.*') ? 'menu-active-text-white' : '' }}">
+        <i class="fas fa-sitemap"></i>
+        <div class="m-1">الموردين</div>
+      </a>
+    </li>
+
+    <li class="menu-item {{ false ? 'active open' : '' }} ">
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="fas fa-sitemap"></i>
+        <div class="m-1">الحسابات</div>
+      </a>
+
+      <ul class="menu-sub">
+        <li class="menu-item {{ false ? 'active' : '' }}">
+          <a href="#" class="menu-link">شجرة الحسابات</a>
+        </li>
+        <li class="menu-item {{ false ? 'active' : '' }}">
+          <a href="#" class="menu-link">الحسابات التحليلية</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-item {{ false ? 'active' : '' }}">
+      <a href="#" style="height: 40px;" class="menu-link {{ false ? 'menu-active-text-white' : '' }}">
+        <i class="fas fa-exchange-alt"></i>
+        <div class="m-1">القيود اليومية</div>
+      </a>
+    </li>
+
+    <li class="menu-item {{ false ? 'active' : '' }}">
+      <a href="#" style="height: 40px;" class="menu-link {{ false ? 'menu-active-text-white' : '' }}">
+        <i class="fas fa-sitemap"></i>
+        <div class="m-1">الصندوق والبنوك</div>
+      </a>
+    </li>
+
+
+    <li class="menu-item {{ false ? 'active open' : '' }} ">
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="fas fa-hand-holding-usd"></i>
+        <div class="m-1">التقارير</div>
+      </a>
+
+      <ul class="menu-sub">
+        <li class="menu-item {{ false ? 'active' : '' }}">
+          <a href="#" class="menu-link">ميزانية المراجعة</a>
+        </li>
+        <li class="menu-item {{ false ? 'active' : '' }}">
+          <a href="#" class="menu-link">المصروفات والإيرادات</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-item {{ false ? 'active open' : '' }} ">
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="fas fa-money-check-alt"></i>
+        <div class="m-1">الرواتب</div>
+      </a>
+
+      <ul class="menu-sub">
+        <li class="menu-item {{ false ? 'active' : '' }}">
+          <a href="#" class="menu-link">استحقاق الرواتب الشهرية</a>
+        </li>
+        <li class="menu-item {{ false ? 'active' : '' }}">
+          <a href="#" class="menu-link">صرف الرواتب</a>
+        </li>
+      </ul>
+    </li> --}}
+
+    <li class="menu-item {{ false ? 'active' : '' }}">
+      <a href="{{ route('gg') }}" class="menu-link">test</a>
     </li>
   </ul>
 </aside>

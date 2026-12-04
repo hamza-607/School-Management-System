@@ -4,6 +4,7 @@
     'guardian' => null,
     'staff' => null,
     'section' => null,
+    'boxOrBank' => null,
 ])
 
 @php
@@ -121,8 +122,12 @@
 </style>
 
 <ul class="nav nav-pills flex-column flex-md-row mb-4 ms-2 app-tabs" style="padding-right: 7px;">
-    <li class="nav-item"><a class="nav-link {{ $showActive ? 'active' : '' }}" href="{{ $showUrl }}"><i
-                class="ti-xs ti ti-eye me-1"></i> العرض</a></li>
+
+    @if (!$boxOrBank)
+        <li class="nav-item"><a class="nav-link {{ $showActive ? 'active' : '' }}" href="{{ $showUrl }}"><i
+                    class="ti-xs ti ti-eye me-1"></i> العرض</a></li>
+    @endif
+
     @if ($student)
 
         <li class="nav-item"><a class="nav-link {{ request()->routeIs('scores.*') ? 'active' : '' }}"
@@ -130,7 +135,8 @@
                     class="ti-xs ti ti-file-description me-1"></i>النتائج</a></li>
 
         <li class="nav-item"><a class="nav-link {{ request()->routeIs('student.attendanceRecords.index') ? 'active' : '' }}"
-                href="{{ route('student.attendanceRecords.index', $student->id) }}"><i class="ti-xs ti ti-clipboard-list me-1"></i>
+                href="{{ route('student.attendanceRecords.index', $student->id) }}"><i
+                    class="ti-xs ti ti-clipboard-list me-1"></i>
                 سجل الحضور</a></li>
 
         <li class="nav-item"><a class="nav-link {{ request()->routeIs('penalties.*') ? 'active' : '' }}" {{-- زبط شرط الهوفر
@@ -139,7 +145,8 @@
     @endif
 
     @if ($section)
-        <li class="nav-item"><a class="nav-link {{ request()->routeIs('sections.attendanceRecords.index') ? 'active' : '' }}"
+        <li class="nav-item"><a
+                class="nav-link {{ request()->routeIs('sections.attendanceRecords.index') ? 'active' : '' }}"
                 href="{{ route('sections.attendanceRecords.index', $section->id) }}"><i
                     class="ti-xs ti ti-clipboard-list me-1"></i>
                 سجل الحضور</a></li>
@@ -157,5 +164,17 @@
         <li class="nav-item"><a class="nav-link {{ $filesActive ? 'active' : '' }}" href="{{ $filesUrl }}"> <i
                     class="ti ti-file-upload ti-xs me-1"></i>إضافة
                 ملف</a></li>
+    @endif
+
+    @if ($boxOrBank)
+        <li class="nav-item"><a class="nav-link {{ request()->routeIs('banks.*') ? 'active' : '' }}"
+                href="{{ route('banks.index') }}"> <i class="ti ti-building-bank ti-xs me-1"></i>
+
+                البنوك
+            </a></li>
+        <li class="nav-item"><a class="nav-link {{  request()->routeIs('boxes.*') ? 'active' : '' }}"
+                href="{{ route('boxes.index') }}"> <i class="ti ti-wallet ti-xs me-1"></i>
+                الصناديق
+            </a></li>
     @endif
 </ul>

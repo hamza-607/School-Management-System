@@ -1,16 +1,21 @@
 <?php
 
 use App\Http\Controllers\AcademicYearController;
+use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\AttendanceRecordController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BankController;
+use App\Http\Controllers\BoxController;
 use App\Http\Controllers\EmployeeSalaryAdjustmentsController;
 use App\Http\Controllers\FinishedSessionController;
+use App\Http\Controllers\forTest;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\GuardianController;
 use App\Http\Controllers\passFailListController;
 use App\Http\Controllers\ScoreController;
 use App\Http\Controllers\SectionScoresController;
 use App\Http\Controllers\StaffController;
+use App\Http\Controllers\SupplierController;
 use App\Models\System;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SectionController;
@@ -146,9 +151,20 @@ Route::middleware('systemLocked')->group(function () {
             $locked = $system->value;
 
             System::where('key', 'system_locked')->update(['value' => !$locked]);
-            
+
             return redirect()->back()->with('success', 'تم تحديث حالة النظام بنجاح');
         })->name('systemSettings')->withoutMiddleware('systemLocked');
+
+        Route::resource('suppliers', SupplierController::class);
+        Route::resource('boxes', BoxController::class);
+        Route::resource('banks', BankController::class);
+        Route::get('accounting/main-accounts', [AccountingController::class, 'mainAccountsIndex'])->name('AccountsIndex');
+        Route::get('accounting/analytical-accounts', [AccountingController::class, 'analyticalAccountsIndex'])->name('analyticalAccountsIndex');
+        Route::get('accounting/entries', [AccountingController::class, 'EntriesIndex'])->name('entries.index');
+        Route::get('accounting/entries/create', [AccountingController::class, 'EntriesCreate'])->name('entries.create');
+        Route::post('accounting/entries', [AccountingController::class, 'EntriesStore'])->name('entries.store');
+        Route::get('accounting/entries/{entryID}', [AccountingController::class, 'reverseEntry'])->name('entries.reverse');
     });
 });
 
+Route::get('/fdfd', [forTest::class, 'test'])->name('gg');

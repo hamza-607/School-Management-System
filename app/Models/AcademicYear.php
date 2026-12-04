@@ -35,4 +35,9 @@ class AcademicYear extends Model
         return $this->hasMany(Section::class);
     }
 
+    public function entreis()
+    {
+        return $this->hasMany(Entry::class);
+    }
+
 }

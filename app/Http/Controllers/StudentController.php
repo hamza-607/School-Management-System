@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreStudentRequest;
 use App\Models\AcademicYear;
+use App\Models\AnalylicalAccount;
 use App\Models\File;
 use App\Models\Grade;
 use App\Models\Guardian;
@@ -12,6 +13,7 @@ use App\Models\Section;
 use App\Models\Student;
 use App\Models\Student_parent;
 use App\Models\StudentEnrollment;
+use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -116,14 +118,8 @@ class StudentController extends Controller
      */
     public function store(StoreStudentRequest $request)
     {
-        // dd($request->all());
-        // $path = $request->file('img')->store('clinicLogo', 'public');
-
-        // dd($path);
-        // dd($request->file('img'));
         $validate = $request->validated();
         try {
-            // dd($validate);
             $section_id = $validate['section'] !== 'NEW' ? $validate['section'] : null;
             $grade_id = $validate['grade'] !== 'NEW' ? $validate['grade'] : null;
             $academicYearID = AcademicYear::where('is_current', true)->first()->id;
@@ -178,6 +174,19 @@ class StudentController extends Controller
 
             // dd($student);
             $newStudent = Student::create($student);
+
+            AnalylicalAccount::create([
+                'balance' => 0.00,
+                'owner_id' => $newStudent->id,
+                'account_code' => '1103',
+                'owner_type' => Student::class,
+            ]);
+            AnalylicalAccount::create([
+                'balance' => 0.00,
+                'owner_id' => $newStudent->id,
+                'account_code' => '2200',
+                'owner_type' => Student::class,
+            ]);
 
             if ($request->has('old_parent') && is_array($request->old_parent)) {
                 Student_parent::create([
@@ -418,26 +427,37 @@ class StudentController extends Controller
     public function destroy(string $id)
     {
         try {
-            $student = Student::findOrFail($id);
-            $studentFiles = $student->files;
-            $studentEnrollments = $student->student_enrollments;
+            DB::transaction(function () use ($id) {
+                $student = Student::findOrFail($id);
+                $studentFiles = $student->files;
+                $studentEnrollments = $student->student_enrollments;
 
-            if ($studentEnrollments) {
-                foreach ($studentEnrollments as $enrollment) {
-                    $enrollment->delete();
+                if ($studentEnrollments) {
+                    foreach ($studentEnrollments as $enrollment) {
+                        $enrollment->delete();
+                    }
                 }
-            }
 
-            if ($studentFiles) {
-                foreach ($studentFiles as $file) {
-                    Storage::disk('public')->delete($file->file_path);
-                    $file->delete();
+                if ($studentFiles) {
+                    foreach ($studentFiles as $file) {
+                        Storage::disk('public')->delete($file->file_path);
+                        $file->delete();
+                    }
                 }
-            }
-            if ($student->picture) {
-                Storage::disk('public')->delete($student->picture);
-            }
-            $student->delete();
+                if ($student->picture) {
+                    Storage::disk('public')->delete($student->picture);
+                }
+
+                if ($student->analyticalAccounts) {
+                    foreach ($student->analyticalAccounts as $account) {
+                        if ($account->balance != 0) {
+                            throw new \Exception('لا يمكن حذف الطالب لأن لديه حساب غير مسدد.');
+                        }
+                        $account->delete();
+                    }
+                }
+                $student->delete();
+            });
 
             return redirect()->route('students.index')->with('success', 'تم حذف الطالب بنجاح');
         } catch (\Exception $e) {
